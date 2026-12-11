@@ -54,16 +54,9 @@ return {
   },
 
   -- ╭────────────────────────────────────────────────────────╮
-  -- │ multicursor - Multi Cursor Edit                        │
+  -- │ multicursor - replaced by native Neovim 0.13 multicursor│
+  -- │ keymaps: lua/config/multicursor.lua                     │
   -- ╰────────────────────────────────────────────────────────╯
-  {
-    "jake-stewart/multicursor.nvim",
-    enabled = toggle.is_enabled("multicursor"),
-    event = "VeryLazy",
-    config = function()
-      require("plugin-config.multicursor").setup()
-    end,
-  },
 
   -- ╭────────────────────────────────────────────────────────╮
   -- │ ts-comments - Better Comment Support                   │

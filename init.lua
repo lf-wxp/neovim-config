@@ -47,6 +47,7 @@ vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",
   callback = function()
     require("config.keymaps").load_global()
+    require("config.multicursor").setup()
   end,
   once = true,
   desc = "Load global keymaps after UI initialization",

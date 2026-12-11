@@ -170,7 +170,7 @@ init.lua
 <summary><b>Editor</b> — <code>editor.lua</code></summary>
 
 - **flash.nvim** — Quick motion navigation
-- **multicursor.nvim** — Multiple cursors
+- **multicursor** — Multiple cursors (native Neovim 0.13, `lua/config/multicursor.lua`)
 - **yanky.nvim** — Clipboard history
 - **nvim-autopairs** — Auto bracket pairing
 - **Comment.nvim** — Smart comment toggling (line/block)

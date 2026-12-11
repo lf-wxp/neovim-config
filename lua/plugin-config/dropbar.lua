@@ -57,7 +57,13 @@ M.setup = function()
       enable = true,
       attach_events = { "BufReadPost", "BufWritePost" },
       update_events = {
-        buf = { "BufModifiedSet", "FileChangedShellPost", "TextChanged", "TextChangedI" },
+        -- 0.13 移除了 BufModifiedSet，改用 OptionSet + pattern
+        buf = {
+          { event = "OptionSet", pattern = "modified" },
+          "FileChangedShellPost",
+          "TextChanged",
+          "TextChangedI",
+        },
         win = { "CursorMoved", "CursorMovedI", "WinResized" },
       },
       hover = false,

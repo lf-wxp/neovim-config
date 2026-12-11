@@ -127,18 +127,13 @@ local function setup_misc_highlights()
 end
 
 -- ╭────────────────────────────────────────────────────────╮
--- │                  Multicursor                           │
+-- │            Multicursor (native, Neovim 0.13)           │
 -- ╰────────────────────────────────────────────────────────╯
 
 local function setup_multicursor_highlights()
   local hl_groups = {
-    MultiCursorCursor = { reverse = true },
-    MultiCursorVisual = { link = "Visual" },
-    MultiCursorSign = { link = "SignColumn" },
-    MultiCursorMatchPreview = { link = "Search" },
-    MultiCursorDisabledCursor = { reverse = true },
-    MultiCursorDisabledVisual = { link = "Visual" },
-    MultiCursorDisabledSign = { link = "SignColumn" },
+    MCursor = { reverse = true },
+    MCursorVisual = { link = "Visual" },
   }
   for name, opts in pairs(hl_groups) do
     set_hl(name, opts)

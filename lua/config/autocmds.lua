@@ -42,12 +42,12 @@ autocmd("BufEnter", {
 
 -- Don't continue comments on new line with o/O
 -- Use FileType event: fires only once per buffer on filetype detection, more efficient than BufEnter
+-- 0.13 起 vim.opt 不再支持多个中缀操作串联（a - "o" + "r"），必须拆成两条
 autocmd("FileType", {
   group = augroup,
   callback = function()
-    vim.opt_local.formatoptions = vim.opt_local.formatoptions
-      - "o" -- O and o don't continue comments
-      + "r" -- But Enter will continue
+    vim.opt_local.formatoptions:remove("o") -- O and o don't continue comments
+    vim.opt_local.formatoptions:append("r") -- But Enter will continue
   end,
   desc = "Disable comment continuation on o/O",
 })
